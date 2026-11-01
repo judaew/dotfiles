@@ -97,7 +97,7 @@
   (org-pretty-entities t)
   :config
   ;; Setup variable-pitch font
-  ;; To avoidline spacing issues
+  ;; To avoid-line spacing issues
   (require 'org-indent)
   (set-face-attribute 'org-indent nil :inherit '(org-hide fixed-pitch))
 

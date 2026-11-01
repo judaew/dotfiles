@@ -8,7 +8,7 @@
 (setq gc-cons-threshold most-positive-fixnum
       gc-cons-percentage 0.6)
 
-;; Schedule garbage collection sensible defauls for after booting
+;; Schedule garbage collection sensible defaults for after booting
 (add-hook 'emacs-startup-hook
           (lambda ()
             (setq gc-cons-threshold (* 16 1024 1024) ;; 16 mb
@@ -28,7 +28,7 @@
 ;; Fix background-color on startup before theme loads
 (add-to-list 'default-frame-alist '(background-color . "#1c1e1f"))
 
-;; Single VC backend inscreases booting speed
+;; Single VC back-end increase booting speed
 (setq vc-handled-backends '(Git))
 
 ;; Always start Emacs and new frames maximized

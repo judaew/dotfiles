@@ -5,7 +5,7 @@
 ;; Packages:
 
 ;; === UI ===
-;; `breadcrump'        ; headerline indication of where you are in a large project
+;; `breadcrump'        ; header-line indication of where you are in a large project
 
 ;; === LSP ===
 ;; - `eglot'           ; LSP client
@@ -78,7 +78,7 @@ Or passes other checks that determine whether eglot should run."
   (eglot-autoshutdown t)       ;; kill server when last managed buffer is closed
   (eglot-events-buffer-size 0) ;; disable noisy logs
   (eglot-sync-connect nil)     ;; connect async
-  (eglot-report-progress nil) ;; reduce noise in minibuffer
+  (eglot-report-progress nil) ;; reduce noise in mini-buffer
   :config
   ;; Make CAPF non-blocking
   (advice-add #'eglot-completion-at-point :around #'cape-wrap-noninterruptible)

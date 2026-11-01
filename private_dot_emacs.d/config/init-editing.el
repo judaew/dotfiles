@@ -33,7 +33,7 @@
 ;; From Emacs-31 onwards this wont be necessary, as C-x x @ will call
 ;; `tramp-revert-buffer-with-sudo'
 
-;; Trim whitespace on save
+;; Trim white-space on save
 (add-hook 'before-save-hook #'delete-trailing-whitespace)
 
 (use-package smart-hungry-delete

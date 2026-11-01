@@ -8,7 +8,7 @@
 ;; - `apheleia'      ; run code formatter on buffer contents
 
 ;; === Tags ===
-;; - `citre'         ; advanced Ctags frontend
+;; - `citre'         ; advanced Ctags front-end
 
 ;; === Rust ===
 ;; - `rust-mode'     ; major mode and configuration for Rust

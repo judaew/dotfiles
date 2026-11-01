@@ -56,7 +56,7 @@
   :hook (dired-mode . dired-collapse-mode)
   :config
   (defun my/dired-collapse-fix-subtree (&rest _)
-    "Remove dired-collapse from subtree hook to prevent visual breakage."
+    "Remove dired-collapse from sub-tree hook to prevent visual breakage."
     (remove-hook 'dired-subtree-after-insert-hook #'dired-collapse 'local))
 
   (advice-add 'dired-collapse-mode :after #'my/dired-collapse-fix-subtree))

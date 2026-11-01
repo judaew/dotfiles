@@ -113,7 +113,7 @@
 ;; Security: only save file-local variables
 (setopt enable-local-variables :safe)
 
-;; GnuPG pinentry via the Emacs minibuffer
+;; GnuPG pinentry via the Emacs mini-buffer
 (setopt epg-pinentry-mode 'loopback)
 (setopt epa-pinentry-mode 'loopback)
 

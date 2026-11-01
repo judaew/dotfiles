@@ -265,7 +265,7 @@ fi
     eval "$(mcfly init zsh)"
 }
 
-# History substring search (built-in zsh)
+# History sub-string search (built-in zsh)
 autoload -U up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search

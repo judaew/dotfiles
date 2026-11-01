@@ -4,7 +4,7 @@
 
 ;; Packages:
 
-;; === Backend ==
+;; === Back-end ==
 ;; - `cape'              ; completion at point extension
 ;; - `prescient'         ; better sorting and filtering
 ;; - `corfu-prescient'   ; prescient integration for corfu
@@ -15,7 +15,7 @@
 ;; - `corfu'             ; completion UI
 ;; - `kind-icon'         ; icons for completion kinds
 
-;; === Minibuffer ===
+;; === Mini-buffer ===
 ;; - `vertico'           ; vertical completion UI
 ;; - `consult'           ; search and navigation enhanced commands
 ;; - `consult-flycheck'  ; flycheck integration for consult
@@ -32,7 +32,7 @@
 
 ;;; Code:
 
-;; === Backend ===
+;; === Back-end ===
 ;; ---------------
 
 ;; Use TAB for indentation and completion
@@ -151,14 +151,14 @@
   (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter)
   (plist-put kind-icon-default-style :height 0.8))
 
-;; === Minibuffer ===
+;; === Mini-buffer ===
 ;; ------------------
 
-;;Allow recursive minibuffers
+;;Allow recursive mini-buffers
 (setopt enable-recursive-minibuffers t)
 ;; Hide invalid commands in M-x
 (setopt read-extended-command-predicate #'command-completion-default-include-p)
-;; Do not allow the cursor in the minibuffer prompt
+;; Do not allow the cursor in the mini-buffer prompt
 (setopt minibuffer-prompt-properties
         '(read-only t cursor-intangible t face minibuffer-prompt))
 
@@ -215,7 +215,7 @@
          ("M-s e" . consult-isearch-history) ;; orig. isearch-edit-string
          ("M-s l" . consult-line)            ;; needed by consult-line to detect isearch
          ("M-s L" . consult-line-multi)      ;; needed by consult-line to detect isearch
-         ;; Minibuffer history
+         ;; Mini-buffer history
          :map minibuffer-local-map
          ("M-s" . consult-history)           ;; orig. next-matching-history-element
          ("M-r" . consult-history))          ;; orig. previous-matching-history-element
