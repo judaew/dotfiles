@@ -112,11 +112,11 @@ _shlvl() {
         ctx+=( "${em}" )
     fi
 
-    if [[ -n "${LF_LEVEL}" ]]; then
-        local lfl=1
-        [[ "${LF_LEVEL}" == <-> ]] && lfl="${LF_LEVEL}"
-        (( lvl -= lfl ))
-        (( lfl > 1 )) && ctx+=( "lf(${lfl})" ) || ctx+=( lf )
+    if [[ -n "${YAZI_LEVEL}" ]]; then
+        local yazil=1
+        [[ "${YAZI_LEVEL}" == <-> ]] && yazil="${YAZI_LEVEL}"
+        (( lvl -= yazil ))
+        (( yazil > 1 )) && ctx+=( "yazi(${yazil})" ) || ctx+=( yazi )
     fi
 
     (( lvl < 1 )) && lvl=1
