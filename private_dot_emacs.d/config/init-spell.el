@@ -34,7 +34,7 @@
   :bind (("M-$" . jinx-correct)
          ("C-M-$" . jinx-languages))
   :custom
-  (jinx-languages "uk en"))
+  (jinx-languages "uk_UA en_US"))
 
 (provide 'init-spell)
 ;;; init-spell.el ends here
