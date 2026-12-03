@@ -327,7 +327,12 @@ if [[ "$is_darwin" == true ]]; then
     fpath+=(/opt/local/share/zsh/site-functions) # MacPorts
 fi
 
-autoload -Uz compinit && compinit
+autoload -Uz compinit
+() {
+    local zcd="${XDG_CACHE_HOME:-${HOME}/.cache}/zsh/zcompdump-${ZSH_VERSION}"
+    [[ -d ${zcd:h} ]] || mkdir -p ${zcd:h}
+    compinit -d "$zcd"
+}
 
 # -- Zstyles -----------------------------------------------------------------
 
