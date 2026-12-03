@@ -47,26 +47,11 @@
 
   ;; Set paths
   (org-directory (expand-file-name "~/org/"))
-  (org-agenda-files (list (expand-file-name "inbox.org" org-directory)
-                          (expand-file-name "agenda.org" org-directory)
-                          (expand-file-name "projects.org" org-directory)))
 
   ;; refile
-  (org-refile-targets
-   `((org-agenda-files :maxlevel . 2)
-     (,(expand-file-name "someday.org" org-directory) :maxlevel . 1)))
   (org-refile-use-outline-path 'file)
   (org-outline-path-complete-in-steps nil)
   (org-refile-allow-creating-parent-nodes 'confirm)
-
-  ;; See
-  ;; - https://orgmode.org/manual/Capture-templates.html
-  ;; - https://howardism.org/Technical/Emacs/capturing-intro.html
-  (org-capture-templates
-   `(("t" "Task" entry (file ,(expand-file-name "inbox.org" org-directory))
-      "* TODO %?\n%U" :empty-lines 1)
-     ("n" "Note" entry (file ,(expand-file-name "inbox.org" org-directory))
-      "* %?\n%U" :empty-lines 1)))
 
   ;; Images & source block
   (org-startup-with-inline-images t)
@@ -96,6 +81,23 @@
   (org-hide-emphasis-markers t)
   (org-pretty-entities t)
   :config
+  ;; Compute paths here, after `org-directory' is known, instead of
+  ;; relying on the order in which `:custom' entries are applied.
+  (setopt org-agenda-files
+          (mapcar (lambda (file) (expand-file-name file org-directory))
+                  '("inbox.org" "agenda.org" "projects.org"))
+          org-refile-targets
+          `((org-agenda-files :maxlevel . 2)
+            (,(expand-file-name "someday.org" org-directory) :maxlevel . 1))
+          ;; See
+          ;; - https://orgmode.org/manual/Capture-templates.html
+          ;; - https://howardism.org/Technical/Emacs/capturing-intro.html
+          org-capture-templates
+          `(("t" "Task" entry (file ,(expand-file-name "inbox.org" org-directory))
+             "* TODO %?\n%U" :empty-lines 1)
+            ("n" "Note" entry (file ,(expand-file-name "inbox.org" org-directory))
+             "* %?\n%U" :empty-lines 1)))
+
   ;; Setup variable-pitch font
   ;; To avoid-line spacing issues
   (require 'org-indent)
