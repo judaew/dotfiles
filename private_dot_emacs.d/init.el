@@ -90,20 +90,20 @@
 (setopt use-short-answers t)
 
 ;; Enable line numbers
-(setopt global-display-line-numbers-mode t)
+(global-display-line-numbers-mode 1)
 
 ;; Add line and column to modeline
 (setopt line-number-mode t)
 (setopt column-number-mode t)
 
 ;; Enable smart parens
-(setopt electric-pair-mode t)
+(electric-pair-mode 1)
 
 ;; Don't use /anywhere/ tabs
 (setq-default indent-tabs-mode nil)
 
-;; Disable line truncation
-(setopt truncate-lines t)
+;; Truncate long lines instead of wrapping
+(setq-default truncate-lines t)
 
 ;; Tab-bar
 (setopt tab-bar-show 1) ;; auto-hide
@@ -170,5 +170,6 @@
 ;; Ensure elisp flymake knows where to find libraries
 (dolist (path '("~/.emacs.d/early-init.el" "~/.emacs.d/config/"))
   (cl-pushnew path trusted-content :test #'string=))
+(put 'elisp-flymake-byte-compile 'safe-local-variable #'booleanp)
 
 ;;; init.el ends here
