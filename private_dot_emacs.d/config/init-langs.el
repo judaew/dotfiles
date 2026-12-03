@@ -117,7 +117,7 @@
   :ensure nil
   :mode ("\\.md\\'" "\\.mdx\\'" "\\.markdown\\'")
   :config
-  (require 'markdown-ts-mode-x))
+  (require 'markdown-ts-mode-x nil t))
 
 ;; Use emacsmirror version containing only the .el mode file (no protobuf src)
 (use-package protobuf-mode

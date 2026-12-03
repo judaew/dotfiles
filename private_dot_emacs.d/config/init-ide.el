@@ -104,8 +104,8 @@ Or passes other checks that determine whether eglot should run."
                '(eglot-code-actions . eglot))
 
   ;; Render via experimental markdown-ts
-  (require 'markdown-ts-mode-x)
-  (setopt eglot-documentation-renderer #'markdown-ts-view-mode))
+  (when (require 'markdown-ts-mode-x nil t)
+    (setopt eglot-documentation-renderer #'markdown-ts-view-mode)))
 
 (use-package consult-eglot
   :bind ("M-g l" . consult-eglot-symbols))
