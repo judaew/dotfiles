@@ -275,7 +275,9 @@
 (use-package nerd-icons-completion
   :config
   (nerd-icons-completion-mode 1)
-  (add-hook 'marginalia-mode-hook #'nerd-icons-completion-marginalia-setup))
+  (add-hook 'marginalia-mode-hook #'nerd-icons-completion-marginalia-setup)
+  (when (bound-and-true-p marginalia-mode)
+    (nerd-icons-completion-marginalia-setup)))
 
 ;; Build-in from Emacs 30
 (use-package which-key
