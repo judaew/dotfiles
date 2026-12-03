@@ -6,29 +6,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup "shellcheck"
         run: |
           sudo apt update
           sudo apt install -y shellcheck
 
+      # Single source of truth: same file list and options as local linting.
       - name: Lint with "shellcheck"
-        run: |
-          export SHELLCHECK_OPTS="-e SC1090 -e SC1091 -e SC2034"
-          shellcheck \
-            utils/*.sh dot_local/bin/*
+        run: bash utils/lint.sh
 
   markdown-lint:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Setup "ruby"
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.0
+          ruby-version: "3.4"
 
       - name: Setup "markdownlint"
         run: gem install mdl

@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 
-c_main="$(tput setaf 0)$(tput setab 2)"
-c_green="$(tput setaf 2)"
-c_red="$(tput setaf 1)"
-c_yellow="$(tput setaf 3)"
-c_reset="$(tput sgr0)"
+tput_c() { tput "$@" 2>/dev/null; }
+
+c_main="$(tput_c setaf 0)$(tput_c setab 2)"
+c_green="$(tput_c setaf 2)"
+c_red="$(tput_c setaf 1)"
+c_yellow="$(tput_c setaf 3)"
+c_reset="$(tput_c sgr0)"
 
 passed() {
     echo
@@ -28,7 +30,7 @@ linter="shellcheck"
 if command -v shellcheck &> /dev/null; then
     if SHELLCHECK_OPTS="-e SC1090 -e SC1091 -e SC2034" \
         shellcheck \
-        dot_local/bin/*.sh \
+        dot_local/bin/* \
         utils/*.sh; then
     passed
     else
