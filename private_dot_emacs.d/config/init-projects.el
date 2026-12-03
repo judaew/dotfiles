@@ -10,6 +10,16 @@
 
 ;;; Code:
 
+(defun my/ghostel-project ()
+  "Start a Ghostel terminal in the current project.
+Check at call time: Ghostel's autoloads are only available after
+Elpaca has processed its queue, and the command may not be installed."
+  (interactive)
+  (if (or (fboundp 'ghostel-project)
+          (require 'ghostel-project nil t))
+      (call-interactively #'ghostel-project)
+    (user-error "Ghostel is not available")))
+
 (use-package project
   :ensure nil
   :config
@@ -19,7 +29,7 @@
             (consult-ripgrep "Find via ripgrep" ?R)
             (project-dired "Dired" ?d)
             (magit-project-status "Magit" ?m)
-            (ghostel-project "Shell (ghostel)" ?s))))
+            (my/ghostel-project "Shell (ghostel)" ?s))))
 
 (use-package midnight
   :ensure nil
