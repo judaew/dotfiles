@@ -46,7 +46,7 @@
 
 # git.diff
 [difftool]
-	thustExitCode = true
+	trustExitCode = true
 
 # git.merge
 [merge]
