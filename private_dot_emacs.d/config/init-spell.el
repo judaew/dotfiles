@@ -25,6 +25,10 @@
 ;; === Spell checking ===
 ;; ----------------------
 
+;; Nix provides `jinx' on the load path; everywhere else pull it from MELPA.
+(unless is-nixos
+  (elpaca jinx))
+
 (use-package jinx
   :ensure nil ;; nix
   :hook
