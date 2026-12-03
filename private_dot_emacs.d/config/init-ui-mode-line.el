@@ -201,7 +201,6 @@ Replacing `Git-' with a branch symbol."
         kirigami-mode
         org-indent-mode
         outline-minor-mode
-        smooth-scroll-mode
         visual-line-mode
         which-key-mode
         ws-butler-mode

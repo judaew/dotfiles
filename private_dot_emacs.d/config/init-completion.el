@@ -139,7 +139,6 @@
   (corfu-cycle t)
   (corfu-auto-prefix 2)
   (corfu-separator ?\s)
-  (corfu-echo-documentation 0.25)
   :config
   (global-corfu-mode)
   (corfu-popupinfo-mode)

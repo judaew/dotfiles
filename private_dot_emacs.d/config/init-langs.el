@@ -52,10 +52,6 @@
          ("C-c c u" . citre-update-database)
          ("C-c c U" . citre-update-tags-file))
 
-  ;; Avoid using citre-config because it automatically enables `citre-mode'
-  ;; in all buffers, adding tags to `completion-at-point' which I want to prevent.
-  ;; `citre-peek' and `citre-jump' work perfectly fine without citre-mode.
-  ;;
   :init
   (require 'citre)
   (require 'citre-config)
