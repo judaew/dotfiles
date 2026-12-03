@@ -85,7 +85,7 @@
    '(("TODO" . (:foreground "#65D9EF" :weight bold))
      ("NEXT" . (:foreground "#E2DB74" :weight bold))
      ("DONE" . (:foreground "#A7E22E" :weight bold))
-     ("CANCELLED" . (:foreground "#F92572" :weight bold))))
+     ("CANCELED" . (:foreground "#F92572" :weight bold))))
 
   ;; Use headings as TOC (table of content)
   (org-startup-folded 'content)
