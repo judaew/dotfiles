@@ -3,6 +3,23 @@
 # Non-interactive check
 [[ $- != *i* ]] && return
 
+# -- OS flags ----------------------------------------------------------------
+# Also defined in zshenv; duplicated here so this file can be sourced on its own.
+
+typeset -g is_nixos=false
+typeset -g is_linux=false
+typeset -g is_darwin=false
+
+case "$OSTYPE" in
+    linux*)
+        is_linux=true
+        [[ -e /etc/NIXOS ]] && is_nixos=true
+        ;;
+    darwin*)
+        is_darwin=true
+        ;;
+esac
+
 # -- Basic options -----------------------------------------------------------
 
 setopt auto_pushd        # pushd every cd (useful for `dirs` and `popd`)
@@ -249,7 +266,6 @@ unset ls_colors_file
 if (( $+commands[podman] )); then
     # exec `systemctl --user enable --now podman.socket`
     export DOCKER_HOST="unix:///run/user/${UID}/podman/podman.sock"
-    alias docker="podman"
 fi
 
 # -- Keybindings -------------------------------------------------------------
