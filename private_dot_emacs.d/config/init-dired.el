@@ -45,7 +45,9 @@
   :hook
   (dired-mode . dired-filter-mode)
   :custom
-  (dired-omit-files (rx (seq bol "."))) ;; hide dotfiles
+  ;; hide dotfiles with dired-filter's own `dot-files' filter;
+  ;; `dired-omit-files' belongs to `dired-omit-mode', not to this package
+  (dired-filter-stack '((dot-files)))
   (dired-filter-verbose nil)) ;; dired-sidebar is very spammy with these messages
 
 ;; for macOS see dired-launch
