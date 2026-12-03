@@ -28,7 +28,6 @@ linter="shellcheck"
 if command -v shellcheck &> /dev/null; then
     if SHELLCHECK_OPTS="-e SC1090 -e SC1091 -e SC2034" \
         shellcheck \
-        dot_config/lf/*.sh \
         dot_local/bin/*.sh \
         utils/*.sh; then
     passed

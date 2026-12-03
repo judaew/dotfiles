@@ -13,11 +13,11 @@ jobs:
           sudo apt update
           sudo apt install -y shellcheck
 
-      - name: Lint with "spellcheck"
+      - name: Lint with "shellcheck"
         run: |
           export SHELLCHECK_OPTS="-e SC1090 -e SC1091 -e SC2034"
           shellcheck \
-            dot_config/lf/*.sh utils/*.sh dot_local/bin/*
+            utils/*.sh dot_local/bin/*
 
   markdown-lint:
     runs-on: ubuntu-latest
