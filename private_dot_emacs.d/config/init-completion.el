@@ -278,8 +278,8 @@
   (when (bound-and-true-p marginalia-mode)
     (nerd-icons-completion-marginalia-setup)))
 
-;; Build-in from Emacs 30
 (use-package which-key
+  :ensure nil
   :config (which-key-mode 1))
 
 ;; === Misc ===
