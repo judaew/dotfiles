@@ -15,6 +15,9 @@
                   gc-cons-percentage 0.1
                   read-process-output-max (* 2 1024 1024)))) ;; 2 mb
 
+;; Disable package.el
+(setq package-enable-at-startup nil)
+
 ;; Set a minimal frame size early
 (add-to-list 'default-frame-alist '(width . 88))
 (add-to-list 'default-frame-alist '(height . 33))
