@@ -71,7 +71,7 @@
   :custom
   (kirigami-show-menu-bar t)
   (kirigami-show-context-menu t)
-
+  :config
   (push
    '((hs-minor-mode)
      :open-all    hs-show-all
