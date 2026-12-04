@@ -51,9 +51,9 @@
   :config
   (setopt ws-butler-keep-whitespace-before-point t))
 
-;; By default binds:
-;; - C-; -- iedit-mode
-(use-package iedit)
+(use-package iedit
+  :commands (iedit-mode)
+  :bind ("C-;" . iedit-mode))
 
 (use-package saveplace
   :ensure nil

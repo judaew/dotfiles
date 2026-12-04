@@ -111,6 +111,8 @@ Or passes other checks that determine whether eglot should run."
   :bind ("M-g l" . consult-eglot-symbols))
 
 (use-package consult-eglot-embark
+  :after consult-eglot
+  :config (consult-eglot-embark-mode)
   :config (consult-eglot-embark-mode 1))
 
 ;; === Tree-sitter ===

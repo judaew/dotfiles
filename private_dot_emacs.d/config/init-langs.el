@@ -150,6 +150,7 @@
                  :files ("*.el" "portfile-language.json"))
   ;; For local development:
   ;; :load-path "~/wrk/github.com/judaew/portfile-ts-mode/"
+  :defer t
   )
 
 ;; === Systemd ===
