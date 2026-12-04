@@ -17,7 +17,6 @@
 
 ;; Set a minimal frame size early
 (add-to-list 'default-frame-alist '(width . 88))
-;;(add-to-list 'default-frame-alist '(height . 36))
 (add-to-list 'default-frame-alist '(height . 33))
 
 ;; Set font
@@ -30,9 +29,6 @@
 
 ;; Single VC back-end increase booting speed
 (setq vc-handled-backends '(Git))
-
-;; Always start Emacs and new frames maximized
-;; (add-to-list 'default-frame-alist '(fullscreen . maximized))
 
 ;; Turn off UI chrome **immediately**
 (push '(tool-bar-lines . nil) default-frame-alist)
