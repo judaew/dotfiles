@@ -9,6 +9,10 @@
 
 (require 'cl-lib)
 
+(defgroup modeline nil
+  "Custom mode-line faces."
+  :group 'mode-line-faces)
+
 ;;
 ;; File or mode icon
 ;; -----------------
@@ -133,6 +137,16 @@ Replacing `Git-' with a branch symbol."
 ;; Align
 ;; -----
 ;;
+(defconst modeline/right
+  '(;; (project-mode-line project-mode-line-format)
+    ;; " "
+    (vc-mode (:eval (modeline/shorten-vc-mode vc-mode)))
+    " "
+    mode-line-modes
+    mode-line-misc-info
+    "  ")
+  "Right part of the mode-line.")
+
 (defun modeline/right-align ()
   "Return a spacer that right-aligns `modeline/right'."
   (let ((rhs (format-mode-line modeline/right)))
@@ -161,16 +175,6 @@ Replacing `Git-' with a branch symbol."
     " "
     mode-line-position)
   "Left part of the mode-line.")
-
-(defconst modeline/right
-  '(;; (project-mode-line project-mode-line-format)
-    ;; " "
-    (vc-mode (:eval (modeline/shorten-vc-mode vc-mode)))
-    " "
-    mode-line-modes
-    mode-line-misc-info
-    "  ")
-  "Right part of the mode-line.")
 
 (setq-default
  mode-line-format

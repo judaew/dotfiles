@@ -145,6 +145,10 @@
 ;; Load modular configuration files
 (add-to-list 'load-path (expand-file-name "config" user-emacs-directory))
 
+(defgroup my/emacs nil
+  "Personal Emacs customizations."
+  :group 'convenience)
+
 (require 'init-completion)
 (require 'init-editing)
 (require 'init-projects)
