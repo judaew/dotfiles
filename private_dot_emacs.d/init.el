@@ -89,8 +89,12 @@
 ;; Shortened yes-or-no-p to y-or-n-p
 (setopt use-short-answers t)
 
-;; Enable line numbers
-(global-display-line-numbers-mode 1)
+;; Show line numbers only in code buffers
+(dolist (hook '(prog-mode-hook
+                conf-mode-hook
+                yaml-ts-mode
+                toml-ts-mode))
+  (add-hook hook #'display-line-numbers-mode))
 
 ;; Add line and column to modeline
 (setopt line-number-mode t)

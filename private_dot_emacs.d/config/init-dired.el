@@ -73,7 +73,6 @@
 
 (use-package dired-sidebar
   :bind ("<f2>" . dired-sidebar-toggle-sidebar)
-  :hook (dired-sidebar-mode . (lambda () (display-line-numbers-mode -1)))
   :custom
   (dired-sidebar-width 30))
 
