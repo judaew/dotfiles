@@ -167,8 +167,15 @@
 
 ;; Make Flymake see packages from current load-path
 (setopt elisp-flymake-byte-compile-load-path load-path)
+
 ;; Ensure elisp flymake knows where to find libraries
-(dolist (path '("~/.emacs.d/early-init.el" "~/.emacs.d/config/"))
+(require 'cl-lib)
+(dolist (path
+         `(,(abbreviate-file-name
+             (expand-file-name "early-init.el" user-emacs-directory))
+           ,(abbreviate-file-name
+             (file-name-as-directory
+              (expand-file-name "config/" user-emacs-directory)))))
   (cl-pushnew path trusted-content :test #'string=))
 (put 'elisp-flymake-byte-compile 'safe-local-variable #'booleanp)
 
