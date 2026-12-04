@@ -29,15 +29,11 @@
   (gptel-make-deepseek "DeepSeek"
     :key gptel-api-key
     :models '((deepseek-chat
-               :capabilities (tool)
-               :context-window 128
-               :input-cost 0.28
-               :output-cost 0.42)
+               :capabilities (tool-use)
+               :context-window 1000)
               (deepseek-reasoner
-               :capabilities (tool reasoning)
-               :context-window 128
-               :input-cost 0.28
-               :output-cost 0.42)))
+               :capabilities (tool-use reasoning)
+               :context-window 1000)))
 
   ;; Set default model
   ;; See https://github.com/karthink/gptel/issues/704#issuecomment-2759390992
