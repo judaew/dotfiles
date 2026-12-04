@@ -29,7 +29,9 @@
 (use-package git-timemachine
   :commands (git-timemachine))
 
-(use-package forge)
+(use-package forge
+  :after magit
+  :defer t)
 
 (use-package diff-hl
   :hook
