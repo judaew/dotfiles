@@ -113,6 +113,8 @@
 (setopt tab-bar-show 1) ;; auto-hide
 (global-set-key (kbd "C-<next>") 'tab-next)
 (global-set-key (kbd "C-<prior>") 'tab-previous)
+;; Use C-c <left> and C-c <right>
+(tab-bar-history-mode 1) ;; replace winner-mode package
 
 ;; Security: only save file-local variables
 (setopt enable-local-variables :safe)

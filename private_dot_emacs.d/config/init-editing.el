@@ -23,7 +23,6 @@
 ;; - `undo-fu'             ; functional undo/redo
 ;; - `undo-fu-session'     ; persistent undo sessions
 ;; - `vundo'               ; visual undo tree
-;; - `winner'              ; window layout undo/redo
 
 ;;; Code:
 
@@ -111,10 +110,6 @@
 
 (use-package vundo
   :bind ("C-x u" . vundo))
-
-(use-package winner
-  :ensure nil
-  :config (winner-mode 1))
 
 (provide 'init-editing)
 ;;; init-editing.el ends here.
