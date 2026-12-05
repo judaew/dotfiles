@@ -24,10 +24,13 @@
 (add-to-list 'default-frame-alist '(width . 88))
 (add-to-list 'default-frame-alist '(height . 33))
 
-;; Set font
+;; Fonts
+(defvar my/font-family-fixed "Iosevka Curly")
+(defvar my/font-family-variable "Iosevka Aile")
+(defvar my/font-size (if (eq system-type 'darwin) 13 11))
+
 (add-to-list 'default-frame-alist
-             `(font . ,(format "Iosevka Curly-%d"
-                               (if (eq system-type 'darwin) 13 11))))
+             `(font . ,(format "%s-%d" my/font-family-fixed my/font-size)))
 
 ;; Fix background-color on startup before theme loads
 (add-to-list 'default-frame-alist '(background-color . "#1c1e1f"))

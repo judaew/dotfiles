@@ -54,13 +54,21 @@
 
 ;;; General config
 
-;; Set fonts for fixed-pitch and variable-pitch (default already set in early-init)
-(let ((font-family-fixed "Iosevka Curly")
-      (font-family-pitch "Iosevka Aile"))
-  (when (member font-family-fixed (font-family-list))
-    (set-face-attribute 'fixed-pitch nil :font font-family-fixed))
-  (when (member font-family-pitch (font-family-list))
-    (set-face-attribute 'variable-pitch nil :font font-family-pitch)))
+(defun my/font-available-p (family &optional frame)
+  "Return non-nil if FAMILY is available on FRAME."
+  (or (member family (font-family-list frame))
+      (find-font (font-spec :family family) frame)))
+
+(defun my/apply-fonts (&optional frame)
+  "Apply fixed and variable pitch fonts to graphical FRAME."
+  (when (display-graphic-p frame)
+    (when (my/font-available-p my/font-family-fixed frame)
+      (set-face-attribute 'fixed-pitch frame :family my/font-family-fixed))
+    (when (my/font-available-p my/font-family-variable frame)
+      (set-face-attribute 'variable-pitch frame :family my/font-family-variable))))
+
+(add-hook 'emacs-startup-hook #'my/apply-fonts)
+(add-hook 'after-make-frame-functions #'my/apply-fonts)
 
 ;; don't  compact font caches during GC
 (setopt inhibit-compacting-font-caches t)
