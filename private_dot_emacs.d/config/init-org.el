@@ -15,8 +15,6 @@
 
 ;; Packages:
 ;; - `org'          ; organize notes, tasks, and documents
-;; - `org-timegrid' ; an SVG week calendar
-;; - `valign'       ; Pixel-perfect visual alignment for Org and Markdown tables
 ;; - `org-download' ; drag-and-drop images into Org
 ;; - `org-appear'   ; reveal Org elements contextually
 ;; - `htmlize'      ; convert buffer to HTML
@@ -41,6 +39,16 @@
   (org-log-done 'time) ; Log done time stamps
   ;; Add blank line before header
   (org-blank-before-new-entry '((heading . t) (plain-list-item . nil)))
+
+  ;; automatically shrinks table columns to their specified width
+  ;; cookies. For exaple:
+  ;; | Name | Description |
+  ;; |-------+-------------|
+  ;; | <10>  | <15>        |
+  ;; | Short | A very long text string that gets truncated |
+  ;;
+  ;; Use "C-c Tab" for toggle current column
+  (org-startup-shrink-all-tables t)
 
   (org-use-speed-commands t) ; Fast commands when cursor in *
   (org-return-follows-link t) ; Open links by RET
@@ -109,10 +117,6 @@
 
   (set-face-attribute 'org-table nil           :inherit 'fixed-pitch)
   (set-face-attribute 'org-table-header nil    :inherit 'fixed-pitch :weight 'bold))
-
-(use-package valign
-  :hook (org-mode . valign-mode)
-  :custom (valign-lighter t))
 
 (use-package org-download
   :hook
