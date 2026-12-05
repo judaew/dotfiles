@@ -46,9 +46,7 @@
 
 (use-package ws-butler
   :ensure (:host github :repo "lewang/ws-butler" :branch "master")
-  :hook (prog-mode . ws-butler-mode)
-  :config
-  (setopt ws-butler-keep-whitespace-before-point t))
+  :hook (prog-mode . ws-butler-mode))
 
 (use-package iedit
   :commands (iedit-mode)

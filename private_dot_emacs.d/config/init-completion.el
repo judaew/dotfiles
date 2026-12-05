@@ -135,10 +135,8 @@
         ("<escape>" . corfu-quit))
   :custom
   (corfu-auto t)
-  (corfu-auto-delay 0.2)
   (corfu-cycle t)
   (corfu-auto-prefix 2)
-  (corfu-separator ?\s)
   :config
   (global-corfu-mode)
   (corfu-popupinfo-mode)

@@ -82,9 +82,7 @@
           delete-old-versions t
           kept-old-versions 5)
 
-  (setopt auto-save-default t)
-  (setopt auto-save-file-name-transforms `((".*" ,autosave-dir t))
-          auto-save-visited-file-name nil))
+  (setopt auto-save-file-name-transforms `((".*" ,autosave-dir t))))
 
 ;; Shortened yes-or-no-p to y-or-n-p
 (setopt use-short-answers t)
@@ -96,8 +94,7 @@
                 toml-ts-mode))
   (add-hook hook #'display-line-numbers-mode))
 
-;; Add line and column to modeline
-(setopt line-number-mode t)
+;; Add column to modeline
 (setopt column-number-mode t)
 
 ;; Enable smart parens

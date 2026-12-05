@@ -51,8 +51,7 @@
      "<|>" "|>" "+:" "-:" "=:" "<******>" "++" "+++")))
 
 (use-package goggles
-  :hook ((prog-mode text-mode) . goggles-mode)
-  :custom (goggles-pulse t))
+  :hook ((prog-mode text-mode) . goggles-mode))
 
 (use-package colorful-mode
   :hook (css-ts-mode

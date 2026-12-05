@@ -117,7 +117,6 @@ Or passes other checks that determine whether eglot should run."
 
 ;; === Tree-sitter ===
 ;; -------------------
-(setopt treesit-auto-install-grammar 'ask)
 (setopt treesit-enabled-modes t)
 
 ;; === DAP ===

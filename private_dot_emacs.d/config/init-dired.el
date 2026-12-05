@@ -30,7 +30,6 @@
   (dired-dwim-target t) ;; guess target directory for copy/move
   (dired-listing-switches "-alhoGF")
   (dired-recursive-copies 'always)
-  (dired-recursive-deletes 'top)
   (dired-kill-when-opening-new-dired-buffer t) ;; reuse buffer
   ;; mouse integration
   (dired-mouse-drag-files t)

@@ -45,9 +45,6 @@
   (org-use-speed-commands t) ; Fast commands when cursor in *
   (org-return-follows-link t) ; Open links by RET
 
-  ;; Set paths
-  (org-directory (expand-file-name "~/org/"))
-
   ;; refile
   (org-refile-use-outline-path 'file)
   (org-outline-path-complete-in-steps nil)
@@ -56,8 +53,6 @@
   ;; Images & source block
   (org-startup-with-inline-images t)
   (org-image-actual-width '(300))
-  (org-src-fontify-natively t)
-  (org-src-tab-acts-natively t)
   (org-edit-src-content-indentation 0)
 
   ;;

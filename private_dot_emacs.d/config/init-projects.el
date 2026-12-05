@@ -33,8 +33,7 @@ Elpaca has processed its queue, and the command may not be installed."
 
 (use-package midnight
   :ensure nil
-  :config (midnight-mode 1)
-  :custom (midnight-period (* 24 60 60))) ;; 1 days
+  :config (midnight-mode 1))
 
 ;; Compile extensions
 
