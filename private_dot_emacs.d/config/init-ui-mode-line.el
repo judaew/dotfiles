@@ -184,7 +184,7 @@ Replacing `Git-' with a branch symbol."
    (:eval (modeline/right-align))
    modeline/right)
  project-mode-line t
- mode-line-position-column-line-format '("%l:%c")
+ mode-line-position-column-line-format '("%l,%c")
  mode-line-percent-position '(""))
 
 (setq mode-line-modes-delimiters '("" . ""))
