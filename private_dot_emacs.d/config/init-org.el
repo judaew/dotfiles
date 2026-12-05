@@ -35,7 +35,7 @@
   ((org-mode . variable-pitch-mode))
   :custom
   (org-fold-catch-invisible-edits 'show-and-error) ; Protect hidden text edits
-  (org-special-ctrl-a/e t) ; Smart C-a/C-x
+  (org-special-ctrl-a/e t) ; Smart C-a/C-e
   (org-log-done 'time) ; Log done time stamps
   ;; Add blank line before header
   (org-blank-before-new-entry '((heading . t) (plain-list-item . nil)))

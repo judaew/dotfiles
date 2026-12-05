@@ -5,7 +5,7 @@
 ;; Packages:
 
 ;; === UI ===
-;; `breadcrump'        ; header-line indication of where you are in a large project
+;; `breadcrumb'        ; header-line indication of where you are in a large project
 
 ;; === LSP ===
 ;; - `eglot'           ; LSP client
