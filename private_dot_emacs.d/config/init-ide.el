@@ -76,7 +76,6 @@ Or passes other checks that determine whether eglot should run."
         ("C-c l S" . eglot-shutdown))
   :custom
   (eglot-autoshutdown t)       ;; kill server when last managed buffer is closed
-  (eglot-events-buffer-size 0) ;; disable noisy logs
   (eglot-sync-connect nil)     ;; connect async
   (eglot-report-progress nil) ;; reduce noise in mini-buffer
   :config
