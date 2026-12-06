@@ -41,67 +41,77 @@
 ;; And use `cape-dict' and `cape-abbrev' as an alternative
 (setopt text-mode-ispell-word-completion nil)
 
+(defvar-local my/capf-extra-functions nil
+  "Additional CAPFs merged by `my/capf-super'.")
+
 (use-package cape
   :bind ("M-p" . cape-prefix-map)
   :config
-  (defun my/setup-capf (&rest capfs)
-    "Install CAPFS as local completion-at-point-functions."
-    (setq-local completion-at-point-functions capfs))
+  ;; --- Dynamic Super-Capf ---
 
-  (defun my/setup-capf-common-prog ()
-    (my/setup-capf
-     (cape-capf-super
-      #'tempel-complete
-      (cape-capf-inside-string #'cape-rfc1345)
-      (cape-capf-inside-comment #'cape-rfc1345)
-      (cape-capf-inside-string #'cape-dabbrev)
-      (cape-capf-inside-comment #'cape-dabbrev)
-      #'cape-keyword)))
+  (defun my/capf-super ()
+    "Merge buffer-local CAPFs with `my/capf-extra-functions'."
+    (let ((capfs (remq t (remq #'my/capf-super completion-at-point-functions))))
+      ;; Existing CAPFs run first; extras are merged when their
+      ;; completion start position matches.
+      (apply #'cape-wrap-super (append capfs my/capf-extra-functions))))
 
-  (defun my/setup-capf-eglot ()
-    (my/setup-capf
-     (cape-capf-super
-      #'tempel-complete
-      #'eglot-completion-at-point
-      (cape-capf-inside-string #'cape-dabbrev)
-      (cape-capf-inside-comment #'cape-dabbrev))))
+  (defun my/capf-ensure-super ()
+    "Install `my/capf-super' before the other local CAPFs."
+    (add-hook 'completion-at-point-functions #'my/capf-super -90 t))
 
-  (defun my/setup-capf-elisp ()
-    (my/setup-capf
-     (cape-capf-super
-      #'tempel-complete
-      #'cape-elisp-symbol
-      (cape-capf-inside-string #'cape-dabbrev)
-      (cape-capf-inside-comment #'cape-dabbrev))))
+  (defun my/capf-install (&rest capfs)
+    "Set buffer-local extra CAPFs and enable `my/capf-super'."
+    (setq-local my/capf-extra-functions capfs)
+    (my/capf-ensure-super))
 
-  (defun my/setup-capf-common-text ()
-    (my/setup-capf
-     (cape-capf-super
-      #'tempel-complete
-      #'cape-rfc1345
-      #'cape-dabbrev
-      #'cape-keyword)))
+  ;; --- Eglot Support ---
 
-  (defun my/setup-capf-org ()
-    (my/setup-capf
-     (cape-capf-super
-      #'tempel-complete
-      #'cape-rfc1345
-      #'cape-dabbrev
-      #'cape-keyword
-      #'cape-elisp-block)))
+  (declare-function eglot-managed-p "eglot")
 
-  (defun my/setup-capf-portfile ()
-    (my/setup-capf
-     (cape-capf-super
-      #'portfile-ts-completion-at-point)))
+  (defun my/cape-keyword ()
+    "Complete keywords unless Eglot manages this buffer."
+    (unless (and (fboundp 'eglot-managed-p)
+                 (eglot-managed-p))
+      (cape-keyword)))
+
+  ;; --- Per-mode CAPFs ---
+
+  (defun my/capf-prog ()
+    (my/capf-install
+     #'tempel-complete
+     (cape-capf-inside-string #'cape-rfc1345)
+     (cape-capf-inside-comment #'cape-rfc1345)
+     (cape-capf-inside-string #'cape-dabbrev)
+     (cape-capf-inside-comment #'cape-dabbrev)
+     (cape-capf-inside-code #'my/cape-keyword)))
+
+  (defun my/capf-elisp ()
+    (my/capf-install
+     #'tempel-complete
+     (cape-capf-inside-string #'cape-dabbrev)
+     (cape-capf-inside-comment #'cape-dabbrev)))
+
+  (defun my/capf-text ()
+    (my/capf-install
+     #'tempel-complete
+     #'cape-rfc1345
+     #'cape-dabbrev
+     #'my/cape-keyword))
+
+  (defun my/capf-org ()
+    (my/capf-install
+     #'tempel-complete
+     #'cape-rfc1345
+     #'cape-dabbrev
+     #'cape-keyword
+     #'cape-elisp-block))
 
   :hook
-  ((prog-mode . my/setup-capf-common-prog)
-   (emacs-lisp-mode . my/setup-capf-elisp)
-   (portfile-ts-mode . my/setup-capf-portfile)
-   (text-mode . my/setup-capf-common-text)
-   (org-mode . my/setup-capf-org)))
+  ((prog-mode . my/capf-prog)
+   (emacs-lisp-mode . my/capf-elisp)
+   (text-mode . my/capf-text)
+   (org-mode . my/capf-org)))
 
 (use-package prescient
   :config

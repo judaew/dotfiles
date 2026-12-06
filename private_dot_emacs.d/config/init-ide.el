@@ -57,9 +57,7 @@ Or passes other checks that determine whether eglot should run."
      nix-ts-mode
      cmake-ts-mode
      dockerfile-ts-mode) . my/eglot-ensure)
-   (eglot-managed-mode . eglot-inlay-hints-mode)
-   ;; Integrate with `cape'
-   (eglot-managed-mode . my/setup-capf-eglot))
+   (eglot-managed-mode . eglot-inlay-hints-mode))
   :bind
   (:map eglot-mode-map
         ("C-c l r" . eglot-rename)
