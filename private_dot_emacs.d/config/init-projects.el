@@ -61,13 +61,13 @@ Elpaca has processed its queue, and the command may not be installed."
     (interactive) (my/project-compile "go run ."))
   (defun my/go-ts-mode-test ()
     "Golang: Run tests for all packages. Runs `go test ./...'."
-    (interactive) (my/project-compile "go test  ./..."))
+    (interactive) (my/project-compile "go test ./..."))
   (defun my/go-ts-mode-test-verbose ()
     "Golang: Run tests verbosely without cache. Runs `go test -v -count=1 ./...'."
-    (interactive) (my/project-compile "go test -v -count=1  ./..."))
+    (interactive) (my/project-compile "go test -v -count=1 ./..."))
   (defun my/go-ts-mode-vet ()
     "Golang: Check code for suspicious constructs. Runs `go vet ./...'."
-    (interactive) (my/project-compile "go vet  ./..."))
+    (interactive) (my/project-compile "go vet ./..."))
   (defun my/go-ts-mode-mod-tidy ()
     "Golang: Sync go.mod and go.sum dependencies. Runs `go mod tidy'."
     (interactive) (my/project-compile "go mod tidy"))
@@ -79,20 +79,20 @@ Elpaca has processed its queue, and the command may not be installed."
     (interactive) (my/project-compile "go generate ./..."))
 
   (transient-define-prefix my/go-ts-mode-compile-transient ()
-    "Golang: The compile transient for Go development."
-    [["Build & Run"
-      ("b" "build" my/go-ts-mode-build)
-      ("r" "run" my/go-ts-mode-run)]
-     ["Testing"
-      ("t" "test" my/go-ts-mode-test)
-      ("T" "test -v" my/go-ts-mode-test-verbose)]
-     ["Code Quality"
-      ("v" "vet" my/go-ts-mode-vet)
-      ("m" "mod tidy" my/go-ts-mode-mod-tidy)]
-     ["Utilities"
-      ;; TODO: -race and -cover
-      ("c" "clean cache" my/go-ts-mode-clean-cache)
-      ("g" "generate" my/go-ts-mode-generate)]]))
+                           "Golang: The compile transient for Go development."
+                           [["Build & Run"
+                             ("b" "build" my/go-ts-mode-build)
+                             ("r" "run" my/go-ts-mode-run)]
+                            ["Testing"
+                             ("t" "test" my/go-ts-mode-test)
+                             ("T" "test -v" my/go-ts-mode-test-verbose)]
+                            ["Code Quality"
+                             ("v" "vet" my/go-ts-mode-vet)
+                             ("m" "mod tidy" my/go-ts-mode-mod-tidy)]
+                            ["Utilities"
+                             ;; TODO: -race and -cover
+                             ("c" "clean cache" my/go-ts-mode-clean-cache)
+                             ("g" "generate" my/go-ts-mode-generate)]]))
 
 (provide 'init-projects)
 ;;; init-projects.el ends here
