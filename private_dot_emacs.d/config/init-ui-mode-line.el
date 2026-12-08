@@ -121,9 +121,8 @@ Replacing `Git-' with a branch symbol."
                                        (if (char-displayable-p ?) "  " "Git: ")
                                        vc))) ;; Options:   ᚠ ⎇
     (if (> (length vc) 20)
-        (concat (substring vc 0 20)
-                (if (char-displayable-p ?…) "…" "..."))
-      vc)))
+        (concat (substring vc 0 17) "..."
+                vc))))
 
 ;;
 ;; Shorten Flycheck string
