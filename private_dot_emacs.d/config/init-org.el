@@ -69,11 +69,6 @@
   ;; setup keywords and their colors
   (org-todo-keywords
    '((sequence "TODO(t)" "NEXT(n)" "|" "DONE(d)" "CANCELED(c)")))
-  (org-todo-keyword-faces
-   '(("TODO" . (:foreground "#65D9EF" :weight bold))
-     ("NEXT" . (:foreground "#E2DB74" :weight bold))
-     ("DONE" . (:foreground "#A7E22E" :weight bold))
-     ("CANCELED" . (:foreground "#F92572" :weight bold))))
 
   ;; Use headings as TOC (table of content)
   (org-startup-folded 'content)
@@ -84,6 +79,8 @@
   (org-hide-emphasis-markers t)
   (org-pretty-entities t)
   :config
+  (make-directory org-directory t)
+
   ;; Compute paths here, after `org-directory' is known, instead of
   ;; relying on the order in which `:custom' entries are applied.
   (setopt org-agenda-files
