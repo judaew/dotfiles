@@ -126,7 +126,6 @@
 
 ;; GnuPG pinentry via the Emacs mini-buffer
 (setopt epg-pinentry-mode 'loopback)
-(setopt epa-pinentry-mode 'loopback)
 
 ;; Eldoc at point
 (setopt eldoc-help-at-pt t)

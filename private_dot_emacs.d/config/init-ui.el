@@ -23,7 +23,7 @@
 
 ;;; Code:
 
-(setopt pixel-scroll-precision-mode t)
+(pixel-scroll-precision-mode 1)
 (setopt pixel-scroll-precision-interpolation-factor 1.0)
 
 ;; === Icons ===
