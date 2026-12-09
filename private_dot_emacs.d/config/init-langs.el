@@ -63,12 +63,12 @@
 ;; === Rust ===
 ;; ------------
 
+;; rustfmt in the `apheleia-mode-alist'.
+
 ;; - C-c C-d     -- easy insetion of dbg!
 (use-package rust-mode
   :init
-  (setopt rust-mode-treesitter-derive t)
-  :custom
-  (rust-format-on-save t))
+  (setopt rust-mode-treesitter-derive t))
 
 ;; - C-c C-p     -- rustic-popup
 ;; - C-c C-c C-u -- rustic-compile
