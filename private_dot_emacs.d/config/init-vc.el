@@ -21,11 +21,6 @@
   :defer nil
   :config (pinentry-start))
 
-(use-package git-modes
-  :config
-  (add-to-list 'auto-mode-alist
-               (cons "/\\.dockerignore\\'" 'gitignore-mode)))
-
 (use-package git-timemachine
   :commands (git-timemachine))
 
