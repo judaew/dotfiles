@@ -23,13 +23,12 @@
 ;; === Environment ===
 ;; -------------------
 
-(setopt xterm-mouse-mode t)
+(xterm-mouse-mode 1)
 
 (use-package exec-path-from-shell
   :config
-  (setopt exec-path-from-shell-arguments
-          (if (eq system-type 'darwin) (list "-l") nil))
-  (when (memq window-system '(mac ns x pgtk))
+  (setopt exec-path-from-shell-arguments nil)
+  (when (or (memq window-system '(mac ns x pgtk)) (daemonp))
     (exec-path-from-shell-initialize)))
 
 (use-package envrc
@@ -41,9 +40,12 @@
 (add-to-list 'elpaca-ignored-dependencies 'compat)
 (add-to-list 'elpaca-ignored-dependencies 'ghostel)
 
-(if is-nixos
-    (use-package ghostel :ensure nil :bind (("C-~" . ghostel)))
-  (use-package ghostel :bind (("C-~" . ghostel))))
+(unless is-nixos
+  (elpaca ghostel))
+
+(use-package ghostel
+  :ensure nil
+  :bind (("C-~" . ghostel)))
 
 (use-package ghostel-compile
   :if is-nixos
