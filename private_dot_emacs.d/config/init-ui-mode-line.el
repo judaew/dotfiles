@@ -91,7 +91,7 @@ and colors the file extension."
          (truncated-name
           (if (> len max-len)
               (concat (substring clean-name 0 10)
-                      "…"
+                      ".."
                       (substring clean-name (- len 13)))
             clean-name))
          (ext-pos (string-match "\\.[^.]+\\'" truncated-name))
