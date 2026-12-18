@@ -5,13 +5,15 @@
 ;; SPDX-License-Identifier: GPL-3.0-or-later
 ;;
 ;; Daemon-safe: the backend is chosen at call time (GUI frames use Emacs
-;; selections, TTY frames use external helpers), and missing display env
-;; vars from a systemd-started daemon are recovered from socket paths.
+;; selections, TTY frames use external helpers or OSC 52), and missing
+;; display env vars from a systemd-started daemon are recovered from socket
+;; paths.
 
 ;;; Commentary:
 ;;
 ;; Copy/paste for terminal Emacs via pbcopy/pbpaste, clip.exe,
-;; wl-copy/wl-paste, or xclip.
+;; wl-copy/wl-paste, or xclip, or OSC 52 escape sequences (for SSH
+;; and non-display TTY sessions, including tmux/screen passthrouh).
 
 ;;; Code:
 
@@ -32,6 +34,28 @@
                                   (ignore-errors (directory-files "/tmp/.X11-unix")))))
         (concat ":" (substring name 1)))))
 
+(defun my/clipboard--ssh-p ()
+  "Return non-nil if current frame is running inside an SSH session."
+  (or (frame-parameter nil 'my/ssh-session)
+      (getenv "SSH_TTY")
+      (getenv "SSH_CONNECTION")))
+
+(defun my/clipboard--osc52-send (text)
+  "Send TEXT to the local terminal clipboard via OSC 52 escape sequence."
+  (let* ((b64 (base64-encode-string (encode-coding-string text 'utf-8) t))
+         (osc (format "\e]52;c;%s\a" b64))
+         (term (getenv "TERM")))
+    (send-string-to-terminal
+     (cond
+      ;; Passthrough is required inside tmux
+      ;; (in tmux.conf there should be: set -g allow-passthrough on)
+      ((or (getenv "TMUX") (and term (string-prefix-p "tmux" term)))
+       (format "\ePtmux;\e%s\e\\" osc))
+      ;; Inside GNU Screen
+      ((and term (string-prefix-p "screen" term))
+       (format "\eP%s\e\\" osc))
+      (t osc)))))
+
 (defun my/clipboard--environment ()
   "Return `process-environment' with graphical session variables filled in."
   (let ((env process-environment)
@@ -44,13 +68,15 @@
     env))
 
 (defun my/clipboard-cut (text)
-  "Put TEXT in the system clipboard for the selected frame.
-Graphical frames use Emacs's own selection support, TTY frames use an
-external clipboard helper."
+  "Put TEXT in the system clipboard for the selected frame."
   (if (display-graphic-p)
       (gui-select-text text)
     (let ((process-environment (my/clipboard--environment)))
       (cond
+       ;; Use OSC 52 over SSH (even if X11/Wayland is available on the server)
+       ((my/clipboard--ssh-p)
+        (my/clipboard--osc52-send text))
+
        ;; macOS: use pbcopy
        ((eq system-type 'darwin)
         (let ((process-connection-type nil))
@@ -82,16 +108,23 @@ external clipboard helper."
         (let ((process-connection-type nil))
           (let ((proc (start-process "xclip" "*Messages*" "xclip" "-selection" "clipboard")))
             (process-send-string proc text)
-            (process-send-eof proc))))))))
+            (process-send-eof proc))))
+
+       ;; Fallback for any other non-display TTY sessions
+       (t
+        (my/clipboard--osc52-send text))))))
 
 (defun my/clipboard-paste ()
-  "Return the contents of the system clipboard for the selected frame.
-Graphical frames use Emacs's own selection support, TTY frames use an
-external clipboard helper."
+  "Return the contents of the system clipboard for the selected frame."
   (if (display-graphic-p)
       (gui-selection-value)
     (let ((process-environment (my/clipboard--environment)))
       (cond
+       ;; ;; OSC 52 does not support safe clipboard reading; return nil
+       ;; so Emacs falls back to the local `kill-ring'.
+       ((my/clipboard--ssh-p)
+        nil)
+
        ;; macOS: use pbpaste
        ((eq system-type 'darwin)
         (with-temp-buffer
